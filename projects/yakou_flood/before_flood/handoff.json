@@ -1,0 +1,116 @@
+{
+  "document": "垭口被淹 · 生效前原样跨来源补证（跨图幅接边交接时刻）",
+  "generatedAt": "2026-12-07T09:00:51.201164+00:00",
+  "gridId": "yakou",
+  "originalGrid": "before_flood/original_grid.json",
+  "originalGridSha256": "460e332cf2452275e25bab9618892650cc0d65b940ff2075288bc78c1f914210",
+  "preFloodLevel": 42.0,
+  "sources": {
+    "python": "src/contour_ref.py（独立参考实现）",
+    "javascript": "projects/yakou_flood/contour.js（画布引擎另一来源，runtime.json）"
+  },
+  "segmentCrosscheck": {
+    "totalLevels": 12,
+    "matchedLevels": 12,
+    "mismatches": 0,
+    "rows": [
+      {
+        "level": 45,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 50,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 55,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 60,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 65,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 70,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 75,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 80,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 85,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 90,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 95,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      },
+      {
+        "level": 100,
+        "status": "match",
+        "segDiff": 0,
+        "topoOk": true,
+        "maxDev": 0.0
+      }
+    ]
+  },
+  "preFloodHydrology": {
+    "level": 42.0,
+    "lowSaddleDry": true,
+    "highSaddleDry": true,
+    "homeDry": true,
+    "wetCount": 1,
+    "spillThresholds": {
+      "saddle_s": 46.4,
+      "saddle_n": 56.0,
+      "home": 56.0
+    }
+  },
+  "handoffAccepted": true
+}

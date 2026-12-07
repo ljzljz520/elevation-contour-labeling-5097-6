@@ -328,9 +328,211 @@ def build_diagonal_saddle() -> Dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------
+# 委托样例一：垭口被淹（两峰等高 · 低垭口漫水切掉两处垭口间唯一连路）
+#
+# 水文事实（全部可由 contour_ref 的 min-max 路径与给定水位 BFS 复算）：
+#   西峰=东峰=100（两峰等高）；南垭口（低垭口）=44.0，北垭口（高垭口）=54.0；
+#   中央潮盆盆底 42.0；低垭口与潮盆之间的唯一 4 邻接连路门槛 46.4；
+#   高垭口一侧廊道保持 56.0。
+#   水位 W=50.0：漫过低垭口及中央唯一连路（46.4 < 50），但不漫高垭口（54 > 50）；
+#   于是从北腹地回家、若回程必须经低垭口则被切断，经高垭口的回程仍可用。
+# ---------------------------------------------------------------------------
+
+YAKOU_N = 13
+YAKOU_BASE = 70.0
+
+
+def yakou_surface() -> List[List[float]]:
+    n = YAKOU_N
+    z = [[YAKOU_BASE for _ in range(n)] for _ in range(n)]
+
+    # 中央潮盆（淹没种子），盆底 ~42
+    for j in range(n):
+        for i in range(n):
+            d = math.hypot(i - 6.0, j - 6.0)
+            if d <= 2.6:
+                z[j][i] = min(z[j][i], 42.0 + 6.0 * d)
+
+    # 两座等高峰（西峰 (3,9)、东峰 (9,9)），高斯隆起到 100
+    for pk in ((3, 9), (9, 9)):
+        for j in range(n):
+            for i in range(n):
+                d = math.hypot(i - pk[0], j - pk[1])
+                z[j][i] = max(z[j][i], YAKOU_BASE
+                              + 30.0 * math.exp(-(d ** 2) / 2.2))
+
+    # 南垭口（低垭口）44：东西向低槽，东西两侧迅速抬回基盘
+    for i in range(n):
+        z[3][i] = min(z[3][i], 44.0 + 9.0 * abs(i - 6))
+    # 低垭口—潮盆之间唯一南北向低连路廊道（W=50 被漫）
+    for j in range(4, 7):
+        z[j][6] = min(z[j][6], 44.0 + (j - 3) * 1.2)
+    # 低垭口北侧（垭口—南缘）低廊，使漫水可越过低垭口
+    for j in range(0, 3):
+        z[j][6] = min(z[j][6], 40.0 + (3 - j) * 2.0)
+
+    # 北垭口（高垭口）54：峰间鞍部，东西向抬升
+    for i in range(n):
+        z[9][i] = min(z[9][i], 54.0 + 8.0 * abs(i - 6))
+    # 高垭口南北廊道保持在 56 以上（W=50 不漫）
+    for j in (7, 8, 10, 11):
+        z[j][6] = max(z[j][6], 56.0)
+
+    # 北腹地谷底（步行者家园），48 < 50 但与潮盆不直接连通（被高垭口廊道隔开）
+    for j in range(10, n):
+        for i in range(n):
+            d = math.hypot(i - 6.0, j - 11.0)
+            if d <= 1.6:
+                z[j][i] = min(z[j][i], 48.0 + 3.0 * d)
+
+    # 受控标定（分数高程避开 5m 整级，事实可复算）
+    calibrated = {
+        (6, 6): 42.0,     # 盆底 / 潮淹种子
+        (6, 3): 44.0,     # 南垭口（低垭口）
+        (6, 9): 54.0,     # 北垭口（高垭口）
+        (3, 9): 100.0,    # 西峰
+        (9, 9): 100.0,    # 东峰
+        (6, 11): 48.0,    # 北腹地（家园）
+        (6, 4): 45.2, (6, 5): 46.4,   # 唯一低连路廊道（W=50 漫）
+        (6, 7): 56.0, (6, 8): 56.0,   # 高垭口侧廊道保持干燥
+    }
+    for (i, j), v in calibrated.items():
+        z[j][i] = float(v)
+    return [[round(v, 6) for v in row] for row in z]
+
+
+def build_yakou() -> Dict[str, Any]:
+    n = YAKOU_N
+    xs = [float(i) for i in range(n)]
+    ys = [float(j) for j in range(n)]
+    z = yakou_surface()
+
+    # 两条人工纵断（步行环）：同样越过两峰与两垭口，但穿越两垭口的次序相反。
+    # 两环都闭合于家园 (6,11)，且都真正经过南垭口 (6,3) 与北垭口 (6,9)。
+    profile_a = [
+        [6.0, 11.0], [6.0, 9.0], [3.0, 9.0], [3.0, 6.0], [3.0, 4.0],
+        [6.0, 3.0], [9.0, 4.0], [9.0, 6.0], [9.0, 9.0], [6.0, 9.0],
+        [6.0, 11.0],
+    ]
+    profile_b = [
+        [6.0, 3.0], [9.0, 4.0], [9.0, 6.0], [9.0, 9.0], [6.0, 9.0],
+        [6.0, 11.0], [6.0, 9.0], [3.0, 9.0], [3.0, 6.0], [3.0, 4.0],
+        [6.0, 3.0],
+    ]
+    return {
+        "id": "yakou",
+        "name": "垭口被淹高程格",
+        "subtitle": "两峰等高 100 · 南垭口 44（低）· 北垭口 54（高）· W=50 切低垭口连路",
+        "kind": "pass_flood",
+        "nx": n, "ny": n, "dx": 1.0, "dy": 1.0,
+        "xs": xs, "ys": ys,
+        "z": z,
+        "defaultInterval": 5.0,
+        "majorEvery": 2,
+        "levelOrigin": 40.0,
+        "landmarks": [
+            {"id": "basin", "name": "中央潮盆 42", "i": 6, "j": 6,
+             "kind": "basin"},
+            {"id": "peak_w", "name": "西峰 100", "i": 3, "j": 9,
+             "kind": "peak"},
+            {"id": "peak_e", "name": "东峰 100", "i": 9, "j": 9,
+             "kind": "peak"},
+            {"id": "saddle_s", "name": "南垭口 44（低）", "i": 6, "j": 3,
+             "kind": "saddle"},
+            {"id": "saddle_n", "name": "北垭口 54（高）", "i": 6, "j": 9,
+             "kind": "saddle"},
+            {"id": "home", "name": "北腹地（家园）48", "i": 6, "j": 11,
+             "kind": "gully"},
+        ],
+        "profileLine": {
+            "id": "pf_yakou_a",
+            "name": "步行环甲（先低垭口后高垭口）",
+            "points": profile_a,
+            "markers": [
+                {"at": 6.0, "label": "南垭口 44", "xy": [6.0, 3.0]},
+                {"at": 6.0, "label": "北垭口 54", "xy": [6.0, 9.0]},
+            ],
+        },
+        "profileLines": [
+            {"id": "pf_yakou_a", "name": "步行环甲（先低后高）",
+             "points": profile_a},
+            {"id": "pf_yakou_b", "name": "步行环乙（先高后低）",
+             "points": profile_b},
+        ],
+        "basinBoundary": None,
+        "flood": {
+            "seed": [6, 6],
+            "targets": {
+                "saddle_s": [6, 3],
+                "saddle_n": [6, 9],
+                "home": [6, 11],
+            },
+            "defaultLevel": 50.0,
+            "expectedSpill": {"saddle_s": 46.4, "saddle_n": 56.0,
+                              "home": 56.0},
+        },
+        "saddleNode": [6, 9],
+        "saddleCell": [6, 8],
+        "scenario": {
+            "waterLevel": 50.0,
+            "equalPeaks": [[3, 9], [9, 9]],
+            "lowSaddle": [6, 3],
+            "highSaddle": [6, 9],
+            "home": [6, 11],
+            "cutCorridor": [[6, 4], [6, 5]],
+            "routes": {
+                "via_low": {"saddle": [6, 3], "order": "low_first",
+                            "usableAt50": False},
+                "via_high": {"saddle": [6, 9], "order": "high_first",
+                             "usableAt50": True},
+            },
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# 委托样例二：水从另沟流走（复用鞍部格的受控支沟门槛，固化为独立判断夹具）
+# ---------------------------------------------------------------------------
+
+def build_liangou() -> Dict[str, Any]:
+    """在鞍部格之上固化“水从另沟流走”的判断夹具（独立工程单独成档）。"""
+    ab = build_anbu()
+    ab["id"] = "liangou"
+    ab["name"] = "水从另沟流走高程格"
+    ab["kind"] = "gully_routing"
+    ab["subtitle"] = "南支沟门槛 46.2 · 北支沟门槛 51.5 · W=48 水只走南沟"
+    ab["scenario"] = {
+        "waterLevel": 48.0,
+        "judgement": "water_escapes_south_gully_only",
+        "routing": {
+            "branch_s": {"sill": 46.2, "reachedAt48": True},
+            "branch_n": {"sill": 51.5, "reachedAt48": False},
+        },
+        "claim": "水位 48 稍抬时，水从南支沟（另沟）流走，北支沟仍封闭",
+    }
+    return ab
+
+
 def all_samples() -> List[Dict[str, Any]]:
     return [build_shuangfeng(), build_anbu(),
             build_four_vertex(), build_diagonal_saddle()]
+
+
+def commission_samples() -> List[Dict[str, Any]]:
+    """本次委托新增的两个独立工程样例（不并入主工作台四样例的 37 级核对）。"""
+    return [build_yakou(), build_liangou()]
+
+
+def write_commission(root: str) -> None:
+    grids_dir = os.path.join(root, "data", "grids")
+    os.makedirs(grids_dir, exist_ok=True)
+    for sample in commission_samples():
+        path = os.path.join(grids_dir, sample["id"] + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(sample, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print("wrote", path)
 
 
 def write_all(root: str) -> None:
@@ -349,3 +551,4 @@ if __name__ == "__main__":
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(
         os.path.dirname(os.path.abspath(__file__)))
     write_all(root)
+    write_commission(root)

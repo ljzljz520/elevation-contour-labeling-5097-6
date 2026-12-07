@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>垭口被淹 · 等高线徒步水线封路（独立工程）</title>
+<style>
+  :root { --ink:#3a2a1a; --soft:#6b5a48; --paper:#fbf7ec; --line:#d8cdb6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:#efe9da; }
+  header { padding:14px 22px; background:#f6f0e2; border-bottom:2px solid var(--line); }
+  header h1 { margin:0 0 4px; font-size:20px; }
+  header p { margin:0; color:var(--soft); font-size:13px; line-height:1.6; }
+  main { display:flex; gap:18px; padding:18px 22px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  #mapCard { flex:3 1 620px; }
+  #side { flex:1 1 300px; min-width:280px; }
+  canvas#map { width:100%; height:560px; display:block; border-radius:6px; background:#e9e2d2; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .ctrl { display:flex; align-items:center; gap:10px; margin:10px 0; }
+  input[type=range] { flex:1; }
+  #waterVal { font-family:monospace; color:#155066; font-weight:700; min-width:44px; }
+  #readout { font-size:13px; line-height:1.9; }
+  #readout hr { border:none; border-top:1px dashed var(--line); margin:8px 0; }
+  .ok { color:#1e7a3c; font-weight:700; }
+  .bad { color:#b3342b; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }
+  th,td { border:1px solid var(--line); padding:5px 7px; text-align:left; }
+  th { background:#efe7d4; }
+  .hint { color:var(--soft); font-size:12px; line-height:1.7; }
+  code { background:#efe7d4; padding:1px 5px; border-radius:4px; }
+  footer { padding:10px 22px; color:var(--soft); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>垭口被淹 · 等高线徒步的水线封路</h1>
+  <p>两座主峰等高（均 100），南垭口 44（低）与北垭口 54（高）次序相反的两条步行环。
+    潮水位抬到 <b>W=50</b> 时，漫过低垭口与两垭口之间的唯一连路（门槛 46.4），
+    但不漫高垭口（门槛 56.0）。拖动水位，核对哪条回程步行者仍能用。</p>
+</header>
+
+<main>
+  <section class="card" id="mapCard">
+    <h2>制图画布（高程底色 + 逐级等高线 + 潮淹范围 + 步行回程）</h2>
+    <canvas id="map"></canvas>
+    <p class="hint" style="margin-top:8px">
+      绿实线 = 当前水位下可用的回程；红虚线 = 被漫水切断的回程。蓝色方块 = 与潮盆连通的淹没节点。
+    </p>
+  </section>
+
+  <aside class="card" id="side">
+    <h2>水位与回程核对</h2>
+    <div class="ctrl">
+      <span>潮水位 W</span>
+      <input type="range" id="water" min="42" max="58" step="0.5">
+      <b id="waterVal">50.0</b>
+    </div>
+    <div id="readout" class="readout"></div>
+
+    <h2 style="margin-top:16px">夹具事实（可复算）</h2>
+    <table>
+      <tr><th>事实</th><th>值</th></tr>
+      <tr><td>西峰 / 东峰</td><td>100 / 100（等高）</td></tr>
+      <tr><td>南垭口（低）</td><td>44.0</td></tr>
+      <tr><td>北垭口（高）</td><td>54.0</td></tr>
+      <tr><td>低垭口连路溢流门槛</td><td>46.4</td></tr>
+      <tr><td>高垭口侧溢流门槛</td><td>56.0</td></tr>
+      <tr><td>W=50 切断</td><td class="bad">经低垭口回程</td></tr>
+      <tr><td>W=50 保留</td><td class="ok">经高垭口回程</td></tr>
+    </table>
+    <p class="hint" style="margin-top:10px">
+      复查命令：本目录 <code>node fixture.js</code>（引擎断言 + 导出 runtime.json）；
+      仓库根 <code>python3 projects/crosscheck.py projects/yakou_flood yakou</code>
+      做 Python/JS 逐级等高线逐段接边对照。
+    </p>
+  </aside>
+</main>
+
+<footer>独立工程 · 离线零依赖 · 引擎副本与高程格均在本目录，可直接双击打开。</footer>
+
+<script src="data.js" charset="UTF-8"></script>
+<script src="contour.js" charset="UTF-8"></script>
+<script src="app.js" charset="UTF-8"></script>
+</body>
+</html>
