@@ -1,0 +1,75 @@
+{
+  "id": "diagonal_saddle",
+  "name": "构造格：对角鞍点单元",
+  "subtitle": "单单元 · 高对角 100 / 低对角 0 · 鞍心标高 50",
+  "kind": "constructed_diagonal",
+  "nx": 2,
+  "ny": 2,
+  "dx": 1.0,
+  "dy": 1.0,
+  "xs": [
+    0.0,
+    1.0
+  ],
+  "ys": [
+    0.0,
+    1.0
+  ],
+  "z": [
+    [
+      0.0,
+      100.0
+    ],
+    [
+      100.0,
+      0.0
+    ]
+  ],
+  "defaultInterval": 1.0,
+  "majorEvery": 1,
+  "levelOrigin": 0.0,
+  "fixedLevels": [
+    48.0,
+    50.0,
+    52.0
+  ],
+  "landmarks": [
+    {
+      "id": "saddle_center",
+      "name": "双线性鞍心 (0.5,0.5)=50",
+      "i": null,
+      "j": null,
+      "kind": "bilinear_saddle",
+      "xy": [
+        0.5,
+        0.5
+      ],
+      "elevation": 50.0
+    }
+  ],
+  "profileLine": null,
+  "basinBoundary": null,
+  "flood": null,
+  "saddleCell": [
+    0,
+    0
+  ],
+  "expected": {
+    "saddleLevel": 50.0,
+    "below": {
+      "level": 48.0,
+      "pairing": "around_low_corners",
+      "segmentCount": 2
+    },
+    "at": {
+      "level": 50.0,
+      "segmentCount": 4,
+      "saddleVertex": true
+    },
+    "above": {
+      "level": 52.0,
+      "pairing": "around_high_corners",
+      "segmentCount": 2
+    }
+  }
+}

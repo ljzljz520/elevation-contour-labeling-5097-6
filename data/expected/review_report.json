@@ -1,0 +1,543 @@
+{
+  "rows": [
+    {
+      "sample": "shuangfeng",
+      "level": 45,
+      "status": "match",
+      "pySeg": 25,
+      "jsSeg": 25,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 0,
+      "jsClosed": 0,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 50,
+      "status": "match",
+      "pySeg": 66,
+      "jsSeg": 66,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 55,
+      "status": "match",
+      "pySeg": 52,
+      "jsSeg": 52,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 60,
+      "status": "match",
+      "pySeg": 48,
+      "jsSeg": 48,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 65,
+      "status": "match",
+      "pySeg": 46,
+      "jsSeg": 46,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 70,
+      "status": "match",
+      "pySeg": 44,
+      "jsSeg": 44,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 75,
+      "status": "match",
+      "pySeg": 40,
+      "jsSeg": 40,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 80,
+      "status": "match",
+      "pySeg": 38,
+      "jsSeg": 38,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 85,
+      "status": "match",
+      "pySeg": 40,
+      "jsSeg": 40,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 90,
+      "status": "match",
+      "pySeg": 36,
+      "jsSeg": 36,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 95,
+      "status": "match",
+      "pySeg": 36,
+      "jsSeg": 36,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 100,
+      "status": "match",
+      "pySeg": 34,
+      "jsSeg": 34,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 105,
+      "status": "match",
+      "pySeg": 28,
+      "jsSeg": 28,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 110,
+      "status": "match",
+      "pySeg": 26,
+      "jsSeg": 26,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 115,
+      "status": "match",
+      "pySeg": 20,
+      "jsSeg": 20,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 120,
+      "status": "match",
+      "pySeg": 18,
+      "jsSeg": 18,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 125,
+      "status": "match",
+      "pySeg": 16,
+      "jsSeg": 16,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 130,
+      "status": "match",
+      "pySeg": 12,
+      "jsSeg": 12,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 135,
+      "status": "match",
+      "pySeg": 6,
+      "jsSeg": 6,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 140,
+      "status": "match",
+      "pySeg": 4,
+      "jsSeg": 4,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "shuangfeng",
+      "level": 145,
+      "status": "match",
+      "pySeg": 4,
+      "jsSeg": 4,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 20,
+      "status": "match",
+      "pySeg": 4,
+      "jsSeg": 4,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 25,
+      "status": "match",
+      "pySeg": 12,
+      "jsSeg": 12,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 30,
+      "status": "match",
+      "pySeg": 22,
+      "jsSeg": 22,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 35,
+      "status": "match",
+      "pySeg": 30,
+      "jsSeg": 30,
+      "pyLines": 3,
+      "jsLines": 3,
+      "pyClosed": 3,
+      "jsClosed": 3,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 40,
+      "status": "match",
+      "pySeg": 52,
+      "jsSeg": 52,
+      "pyLines": 5,
+      "jsLines": 5,
+      "pyClosed": 5,
+      "jsClosed": 5,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 45,
+      "status": "match",
+      "pySeg": 70,
+      "jsSeg": 70,
+      "pyLines": 3,
+      "jsLines": 3,
+      "pyClosed": 3,
+      "jsClosed": 3,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 50,
+      "status": "match",
+      "pySeg": 82,
+      "jsSeg": 82,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 55,
+      "status": "match",
+      "pySeg": 94,
+      "jsSeg": 94,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 60,
+      "status": "match",
+      "pySeg": 100,
+      "jsSeg": 100,
+      "pyLines": 1,
+      "jsLines": 1,
+      "pyClosed": 1,
+      "jsClosed": 1,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 65,
+      "status": "match",
+      "pySeg": 92,
+      "jsSeg": 92,
+      "pyLines": 5,
+      "jsLines": 5,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 70,
+      "status": "match",
+      "pySeg": 32,
+      "jsSeg": 32,
+      "pyLines": 3,
+      "jsLines": 3,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "anbu",
+      "level": 75,
+      "status": "match",
+      "pySeg": 8,
+      "jsSeg": 8,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 2,
+      "jsClosed": 2,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "four_vertex",
+      "level": 50,
+      "status": "match",
+      "pySeg": 4,
+      "jsSeg": 4,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 0,
+      "jsClosed": 0,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "diagonal_saddle",
+      "level": 48,
+      "status": "match",
+      "pySeg": 2,
+      "jsSeg": 2,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 0,
+      "jsClosed": 0,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "diagonal_saddle",
+      "level": 50,
+      "status": "match",
+      "pySeg": 4,
+      "jsSeg": 4,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 0,
+      "jsClosed": 0,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    },
+    {
+      "sample": "diagonal_saddle",
+      "level": 52,
+      "status": "match",
+      "pySeg": 2,
+      "jsSeg": 2,
+      "pyLines": 2,
+      "jsLines": 2,
+      "pyClosed": 0,
+      "jsClosed": 0,
+      "segMismatch": 0,
+      "maxDev": 0.0
+    }
+  ],
+  "scenarioChecks": [
+    {
+      "ok": true,
+      "msg": "四格共享顶点: 线段 4 == 4"
+    },
+    {
+      "ok": true,
+      "msg": "四格共享顶点: 除边框外无意外断线"
+    },
+    {
+      "ok": true,
+      "msg": "四格共享顶点: 边框端点 4"
+    },
+    {
+      "ok": true,
+      "msg": "四格共享顶点: 唯一共享顶点 n1_1 度=4（跨瓦片只归一条线）"
+    },
+    {
+      "ok": true,
+      "msg": "四格共享顶点: 追踪线 2 == 2"
+    },
+    {
+      "ok": true,
+      "msg": "对角鞍 t=48: 低位接线 2 段"
+    },
+    {
+      "ok": true,
+      "msg": "对角鞍 t=52: 高位接线 2 段"
+    },
+    {
+      "ok": true,
+      "msg": "对角鞍 t=50: 过鞍心十字 4 段"
+    },
+    {
+      "ok": true,
+      "msg": "对角鞍: 阈值略偏两侧，连通方式发生转变"
+    },
+    {
+      "ok": true,
+      "msg": "鞍部溢流: 南支沟 46.2 == 46.2"
+    },
+    {
+      "ok": true,
+      "msg": "鞍部溢流: 北支沟 51.5 == 51.5"
+    },
+    {
+      "ok": true,
+      "msg": "水位 48.0 稍抬: 积水实际漫到南支沟，未及北支沟"
+    },
+    {
+      "ok": true,
+      "msg": "双峰: 90 级两峰连通为一环，95 级分裂为双峰环"
+    },
+    {
+      "ok": true,
+      "msg": "单点输入修改 (15,8)+0.8 使逐级等高线几何变化: 级 [40.0, 45.0, 50.0, 55.0]"
+    }
+  ]
+}

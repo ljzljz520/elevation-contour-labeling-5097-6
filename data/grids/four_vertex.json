@@ -1,0 +1,68 @@
+{
+  "id": "four_vertex",
+  "name": "构造格：四格共享等高顶点",
+  "subtitle": "3×3 节点 · 中心顶点高程=50=等高阈值",
+  "kind": "constructed_vertex",
+  "nx": 3,
+  "ny": 3,
+  "dx": 1.0,
+  "dy": 1.0,
+  "xs": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "ys": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "z": [
+    [
+      70.0,
+      40.0,
+      70.0
+    ],
+    [
+      60.0,
+      50.0,
+      60.0
+    ],
+    [
+      70.0,
+      40.0,
+      70.0
+    ]
+  ],
+  "defaultInterval": 10.0,
+  "majorEvery": 1,
+  "levelOrigin": 50.0,
+  "fixedLevels": [
+    50.0
+  ],
+  "landmarks": [
+    {
+      "id": "shared",
+      "name": "四格共享等高顶点",
+      "i": 1,
+      "j": 1,
+      "kind": "shared_vertex"
+    }
+  ],
+  "profileLine": null,
+  "basinBoundary": null,
+  "flood": null,
+  "saddleCell": null,
+  "expected": {
+    "level": 50.0,
+    "sharedNode": [
+      1,
+      1
+    ],
+    "internalDanglingEndpoints": 0,
+    "sharedVertexDegree": 4,
+    "segmentCount": 4,
+    "borderEndpoints": 4,
+    "tracedLineCount": 2
+  }
+}

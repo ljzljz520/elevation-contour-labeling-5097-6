@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>等值线标高工作台 · 双峰 / 鞍部制图</title>
+<link rel="stylesheet" href="web/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🏔 等值线标高工作台
+    <span class="tag">独立图形入口 · 零依赖 · 离线可用</span>
+  </div>
+  <nav class="material-tabs" id="materialTabs" aria-label="高程格素材">
+    <button data-sample="shuangfeng">双峰高程格</button>
+    <button data-sample="anbu">鞍部高程格</button>
+    <button data-sample="four_vertex">四格共享顶点</button>
+    <button data-sample="diagonal_saddle">对角鞍点单元</button>
+  </nav>
+  <div class="top-actions">
+    <button id="btnEntry">素材入口</button>
+    <button id="btnReviewHeader">复查核对</button>
+    <button id="btnExport">导出运行值 JSON</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- ================= 制图画布区 ================= -->
+  <section class="canvas-pane">
+    <div class="canvas-toolbar">
+      <div class="view-switch" id="viewSwitch">
+        <button data-view="map" class="active">制图画布</button>
+        <button data-view="side">双峰/鞍部并排</button>
+        <button data-view="compare">一处修改并排</button>
+        <button data-view="redo">快照 A / 逐步重做</button>
+      </div>
+      <div class="canvas-options">
+        <label><input type="checkbox" id="chkHill" checked>高程底色</label>
+        <label><input type="checkbox" id="chkGrid">格网</label>
+        <label><input type="checkbox" id="chkLabels" checked>标高注记</label>
+        <label><input type="checkbox" id="chkAuxLabels" checked>辅曲线注记</label>
+        <label><input type="checkbox" id="chkProfile" checked>纵断线</label>
+        <label><input type="checkbox" id="chkBoundary" checked>盆地边界</label>
+        <label><input type="checkbox" id="chkFlood">潮水淹没</label>
+        <button id="btnResetView" title="重置视图变换">复位视图</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="mapCanvas"></canvas>
+
+      <!-- 画布内拖动的等高距手柄 -->
+      <div class="spacing-grip" id="spacingGrip" title="按住上下拖动：上拖增大等高距，下拖减小">
+        <span>等高距</span>
+        <b id="gripValue">5.0</b>
+        <div class="grip-bar"><div class="grip-knob" id="gripKnob" style="top:18px"></div></div>
+        <span class="grip-arrow">↕ 拖动</span>
+      </div>
+
+      <div class="canvas-hint" id="canvasHint">点击任意网格单元检查鞍点拓扑 · 右上角手柄上下拖动改等高距</div>
+      <div class="canvas-legend" id="canvasLegend"></div>
+
+      <!-- 并排总览 -->
+      <div class="overlay-view" id="sideView" hidden></div>
+      <!-- 单点修改并排 -->
+      <div class="overlay-view" id="compareView" hidden></div>
+      <!-- 快照/重做对照 -->
+      <div class="overlay-view" id="redoView" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= 右侧面板 ================= -->
+  <aside class="side-panel">
+    <nav class="panel-tabs" id="panelTabs">
+      <button data-panel="levels" class="active">逐级等高线</button>
+      <button data-panel="saddle">鞍点/单元</button>
+      <button data-panel="profile">纵断·淹涝</button>
+      <button data-panel="review">复查核对</button>
+    </nav>
+
+    <div class="panel-body">
+      <!-- ---------- 逐级等高线 ---------- -->
+      <section class="panel-page active" data-panel-body="levels">
+        <div class="control-row">
+          <label>等高距 <input type="range" id="spacingRange" min="0.5" max="20" step="0.5" value="5">
+            <input type="number" id="spacingNum" min="0.1" max="50" step="0.5" value="5"></label>
+        </div>
+        <div class="control-row">
+          <label>起始标高 <input type="number" id="originNum" value="0" step="1"></label>
+          <label>主曲线倍数 <input type="number" id="majorEveryNum" value="5" min="1" max="20" step="1"></label>
+        </div>
+        <div class="step-bar">
+          <button id="btnStepFirst" title="只看第一级">⏮ 首级</button>
+          <button id="btnStepPrev">◀ 上一级</button>
+          <span id="stepLabel">全部 0 级</span>
+          <button id="btnStepNext">下一级 ▶</button>
+          <button id="btnStepLast" title="显示全部级别">末级 ⏭</button>
+          <button id="btnPlay">▶ 播放</button>
+        </div>
+        <div class="level-chips" id="levelChips"></div>
+        <div class="step-list" id="stepList"></div>
+
+        <div class="snapshot-box">
+          <button id="btnSnapshotA" class="primary">① 记录本次运行为快照 A</button>
+          <button id="btnResetSamples">② 切回示例原始状态</button>
+          <button id="btnRedoStart">③ 开始逐步重做并逐项对照</button>
+        </div>
+        <p class="hint">逐级模式下画布只绘制到当前级别（最新一级高亮）。点级别徽章可直接跳到该级；
+          主曲线（计曲线，棕色粗线）与辅助曲线（首曲线，浅棕细线）分别注记。</p>
+      </section>
+
+      <!-- ---------- 鞍点 / 单元检查 ---------- -->
+      <section class="panel-page" data-panel-body="saddle">
+        <div class="cell-info" id="cellInfo">点击画布中的任意单元，这里显示四角高程、高/低侧归号、
+          双线性鞍心 B* 与当前阈值下的接线方式。</div>
+        <canvas id="cellCanvas" width="320" height="250"></canvas>
+        <div class="probe-row">
+          <span style="color:var(--ink-soft)">探针 t=</span>
+          <input type="range" id="probeRange" min="0" max="100" step="0.1" value="45">
+          <span id="probeValue">45.0</span>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="chkOverride">
+          <span>对所选鞍单元强制使用<b>另一种光滑接线</b>（在当前标高下可能把两个洼地误接；
+          画布以红色虚线叠加显示）</span>
+        </label>
+        <div class="readout" id="overrideReadout" style="display:none"></div>
+
+        <div class="perturb-box">
+          <h4>鞍点正中微小高程改变 ε</h4>
+          <div class="control-row">
+            <label>ε = <input type="range" id="perturbRange" min="-3" max="3" step="0.1" value="0">
+              <b id="perturbValue">0.0</b> m</label>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button id="btnPerturbApply" class="primary">插入微扰并重绘</button>
+            <button id="btnPerturbZero">撤销微扰</button>
+          </div>
+          <div class="readout" id="perturbReadout">微扰目标：<b id="perturbTarget">—</b><br>
+            拖动 ε 后点击“插入微扰”，可追踪等高环数量、标高注记与两侧坡向的变化。</div>
+        </div>
+      </section>
+
+      <!-- ---------- 纵断 / 淹涝 ---------- -->
+      <section class="panel-page" data-panel-body="profile">
+        <h4 id="profileTitle">沿鞍口纵断</h4>
+        <canvas id="profileCanvas" width="340" height="210"></canvas>
+        <div class="control-row" style="margin-top:10px">
+          <label>潮水位（稍抬水位核对溢流）
+            <input type="range" id="waterRange" min="10" max="80" step="0.5" value="48">
+            <b id="waterValue" style="font-family:var(--mono);color:#1f6f8b;min-width:42px">48.0</b></label>
+        </div>
+        <div class="flood-readout readout" id="floodReadout">该素材未配置潮水淹没分析。</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button id="btnSpillCalc" class="primary">计算南/北支沟溢流门槛</button>
+          <button id="btnFloodToggle">在画布显示淹没范围</button>
+        </div>
+        <div class="flood-result" id="spillResult"></div>
+        <p class="hint">溢流门槛 = 从潮池种子点到支沟目标的所有 4 邻接路径中，
+          “路径最大高程”的最小值（min-max Dijkstra）。水位超过门槛后该支沟才与潮池连通。</p>
+      </section>
+
+      <!-- ---------- 复查 ---------- -->
+      <section class="panel-page" data-panel-body="review">
+        <button id="btnReviewRun" class="primary" style="width:100%">
+          ① 载入双峰/鞍部 → Python 独立推导 → 画布引擎逐段比对</button>
+        <div class="review-summary" id="reviewSummary">尚未运行复查。</div>
+        <div class="review-table-wrap" id="reviewTableWrap" hidden>
+          <table class="review-table" id="reviewTable"></table>
+        </div>
+
+        <h4>只改一处输入 · 并排核对</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button id="btnMutation" class="primary">对当前素材改一处输入并并排</button>
+          <button id="btnMutationUndo">撤销该修改</button>
+        </div>
+        <div class="readout" id="mutationInfo">每个素材预置一处可复现的单点修改：
+          双峰 = 鞍脊节点 (11,10) +2.0（90/95 环接翻转）；
+          鞍部 = 南门槛节点 (15,8) +0.8（影响 40/45/50/55 级）。</div>
+
+        <h4>两次逐级等高线逐项对照</h4>
+        <div class="redo-compare" id="redoCompare">
+          <p class="hint">先在“逐级等高线”页记录快照 A，重置原始素材后开始逐步重做，
+            这里会给出每一级 match / mismatch 与几何偏差。</p>
+        </div>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<footer class="statusbar">
+  <span id="statusSample">素材：双峰高程格</span>
+  <span id="statusRun">运行：—</span>
+  <span class="spacer"></span>
+  <span>引擎 web/contour.js ｜ 独立预期 src/contour_ref.py ｜ 核对 python3 src/verify.py</span>
+</footer>
+
+<!-- ================= 独立图形入口（欢迎卡） ================= -->
+<div class="entry-overlay" id="entryOverlay">
+  <div class="entry-dialog entry-wrap">
+    <button class="entry-x" id="btnEntryClose" title="进入工作台">✕</button>
+    <h1>等值线标高工作台</h1>
+    <p class="sub">制图员打开即可开始：内置<b>双峰高程格</b>与<b>鞍部高程格</b>两套素材，
+      附带沿鞍口纵断线、潮水淹没盆地边界、两种鞍部接线对照、四格共享顶点与对角鞍点构造格。
+      所有等高线由浏览器内同一套 Marching Squares + 双线性鞍面引擎实时绘制，
+      并已与 Python 独立追踪器完成 37 个级别逐段核对。</p>
+    <div class="entry-cards">
+      <button class="entry-card" data-entry="shuangfeng">
+        <div class="ec-title">⛰ 双峰高程格</div>
+        <div class="ec-desc">21×21 节点，西峰 146.2 / 东峰 127.2，中间鞍脊约 94。
+          观察 90 级两峰连体为一环、95 级分裂为双峰环；拖动等高距看逐级等高线与主辅注记。</div>
+        <div class="ec-meta">默认等高距 5 · 主级 25 的倍数 · 含脊线纵断</div>
+      </button>
+      <button class="entry-card" data-entry="anbu">
+        <div class="ec-title">🕳 鞍部高程格</div>
+        <div class="ec-desc">主盆地 + 鞍口 S=44.0 + 南/北支沟。两种接线在 t=45 均光滑；
+          水位 48 仅漫南支沟（门槛 46.2），52 才达北支沟（门槛 51.5）。
+          含沿鞍口纵断与盆地边界多边形。</div>
+        <div class="ec-meta">25×21 节点 · 等高距 5 · 淹涝分析 · 鞍格 (15,8)</div>
+      </button>
+      <button class="entry-card construct" data-entry="four_vertex">
+        <div class="ec-title">🔗 构造格：四格共享等高顶点</div>
+        <div class="ec-desc">3×3 节点中心高程恰为阈值 50。核实全局规范键 n1_1 度=4、
+          四瓦片共享同一顶点只归一条线，除边框 4 个端点外无意外断头。</div>
+        <div class="ec-meta">t=50 · 4 段 · 2 条追踪线 · 内部断头 0</div>
+      </button>
+      <button class="entry-card construct" data-entry="diagonal_saddle">
+        <div class="ec-title">✚ 构造格：对角鞍点单元</div>
+        <div class="ec-desc">单单元高对角 100 / 低对角 0，双线性鞍心 B*=50 成十字。
+          探针 48 / 50 / 52 略偏鞍心两侧，核对 low→cross→high 接线与洼地配对翻转。</div>
+        <div class="ec-meta">t=48 low · t=50 cross · t=52 high</div>
+      </button>
+    </div>
+    <div class="entry-foot">
+      运行方式：直接双击 <b>index.html</b>（经典脚本，无需联网/安装），
+      或在 /workspace 执行 <b>./start.sh</b> 后访问 http://localhost:8000/ 。
+      复查命令：<b>./run_checks.sh</b>（重新生成数据 → 27 项单测 → 14 项情景断言 → 37 级跨实现核对 → 引擎冒烟）。
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="web/data/samples.data.js" charset="UTF-8"></script>
+<script src="web/data/review.expected.js" charset="UTF-8"></script>
+<script src="web/contour.js" charset="UTF-8"></script>
+<script src="web/app.js" charset="UTF-8"></script>
+</body>
+</html>
